@@ -30,6 +30,7 @@
     --exam-bg: #3f2a9c;  --exam-line: #3f2a9c;  --exam-ink: #ffffff;
     --pr-bg: #fff0dc;    --pr-line: #f0b46e;    --pr-ink: #8a4b00;
     --ac-bg: #dff5f2;    --ac-line: #8fd3cb;    --ac-ink: #0f6b61;
+    --alert: #c62828;    --moved: #b45309;      /* cancelled / moved: same in light and dark, white text on top */
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -110,57 +111,23 @@
   }
   .banner.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-line); }
 
-  /* ---- coming up ---- */
-  .upcoming { margin: 20px 0 0; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; }
-  .upcoming h2 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .up-list { display: flex; flex-direction: column; gap: 8px; }
-  .up-day { display: flex; align-items: flex-start; gap: 10px; }
-  .up-when { flex: 0 0 74px; padding-top: 5px; font-size: 13px; font-weight: 700; color: var(--muted); }
-  .up-when.soon { color: var(--accent); }
-  .up-pills { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
-  .up-pills .pill { margin: 0; width: auto; }
-  .up-empty { color: var(--muted); font-size: 14px; margin: 0; }
-
-  /* ---- what changed ---- */
-  .changes { margin: 16px 0 0; background: var(--surface); border: 2px solid var(--accent); border-radius: 18px; padding: 10px 14px 12px; box-shadow: var(--shadow); }
-  .ch-head { margin: 0; font-size: inherit; }
-  .ch-toggle { display: flex; align-items: center; gap: 10px; width: 100%; padding: 2px 0; border: 0; background: none; text-align: left; }
-  .ch-toggle .ttl { flex: 0 0 auto; font-size: 17px; font-weight: 800; color: var(--accent); }
-  .ch-toggle .ch-count { margin-left: 0; }
-  .ch-toggle .summary { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ch-chev { flex: 0 0 auto; width: 30px; height: 30px; display: grid; place-items: center; border: 2px solid var(--line); border-radius: 50%; color: var(--accent); transition: transform .15s; }
-  .ch-chev::before { content: ''; width: 7px; height: 7px; border-right: 2.5px solid currentColor; border-bottom: 2.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
-  .ch-toggle[aria-expanded="true"] .ch-chev { transform: rotate(180deg); }
-  .ch-body { margin-top: 6px; }
-  .ch-count {
-    display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 8px;
-    border-radius: 999px; background: var(--today); color: var(--on-accent); font-size: 12px; font-weight: 800; vertical-align: 2px;
-  }
-  .ch-sub { margin: 2px 0 4px; color: var(--muted); font-size: 13px; }
-  .ch-group { margin-top: 10px; }
-  .ch-group h3 { margin: 0 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
-  .ch-item { padding: 8px 0; border-top: 1.5px solid var(--line); }
-  .ch-title {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; padding: 0; border: 0;
-    background: none; text-align: left; font-weight: 800; font-size: 15px;
-  }
-  .ch-title .lbl { overflow-wrap: anywhere; }
-  .ch-title .when { font-weight: 600; font-size: 13px; color: var(--muted); }
-  .ch-title.static { cursor: default; }
-  .ch-title.gone .lbl { text-decoration: line-through; color: var(--muted); }
-  .ch-time { min-width: 62px; font-size: 13px; font-weight: 700; color: var(--muted); }
-  .ch-act { border: 2px solid; border-radius: 8px; padding: 1px 8px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
-  .ch-act.changed { background: transparent; border-color: var(--ink); color: var(--ink); }
-  .ch-act.added   { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-  .ch-act.removed { background: transparent; border-color: var(--faint); color: var(--muted); }
-  .ch-note { margin: 6px 0 0; font-size: 14px; overflow-wrap: anywhere; }
-  .ch-diffs { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-  .ch-diffs li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
-  .ch-diffs .k { flex: 0 0 62px; color: var(--muted); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
-  .ch-diffs s { color: var(--muted); text-decoration-thickness: 1.5px; overflow-wrap: anywhere; }
-  .ch-diffs b { color: var(--ink); overflow-wrap: anywhere; }
-  .ch-diffs .arrow { color: var(--accent); font-weight: 800; }
-  .ch-more { margin-top: 8px; height: 34px; font-size: 13px; }
+  /* ---- today and announcements ---- */
+  .card { margin: 16px 0 0; background: var(--surface); border: 2px solid var(--line); border-radius: 18px; padding: 12px 14px; }
+  .card h2 { margin: 0 0 8px; font-size: 17px; font-weight: 800; color: var(--accent); }
+  .card h2 span { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .card .row:last-child { margin-bottom: 0; }
+  .card .none { margin: 0; color: var(--muted); font-size: 14px; }
+  .row.cancelled strong, .row .was { text-decoration: line-through; }
+  .row.cancelled { border-color: var(--alert); }
+  .row.moved { border-color: var(--moved); }
+  .badge.on { border-color: var(--line); }
+  .badge.cancelled { background: var(--alert); border-color: var(--alert); color: #fff; }
+  .notice { padding: 10px 0; border-top: 1.5px solid var(--line); }
+  .notice:first-of-type { border-top: 0; padding-top: 0; }
+  .notice h3 { margin: 0; font-size: 15px; overflow-wrap: anywhere; }
+  .notice small { color: var(--muted); font-size: 13px; }
+  .notice p { margin: 4px 0 0; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .notice a { display: inline-block; margin-top: 6px; padding: 4px 0; color: var(--accent); font-size: 14px; font-weight: 700; }
 
   /* ---- controls ---- */
   .monthbar { display: flex; align-items: center; gap: 8px; margin: 20px 0 12px; }
@@ -187,6 +154,7 @@
   .chip.t-exam         { background: var(--exam-bg); border-color: var(--exam-line); color: var(--exam-ink); }
   .chip.t-presentation { background: var(--pr-bg);   border-color: var(--pr-line);   color: var(--pr-ink); }
   .chip.t-activity     { background: var(--ac-bg);   border-color: var(--ac-line);   color: var(--ac-ink); }
+  .chip.t-moved { background: var(--moved); border-color: var(--moved); color: #fff; }
   .chip[aria-pressed="false"] { opacity: .38; }
   .chip.course { border-radius: 999px; padding: 4px 12px; font-size: 13px; color: var(--muted); }
   .chip.course[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); opacity: 1; }
@@ -237,12 +205,6 @@
   .row-main .info { width: 15px; height: 15px; font-size: 10px; margin-left: 6px; vertical-align: -1px; }
   .key { margin: 0 0 10px; color: var(--muted); font-size: 12.5px; }
   .key .info { margin: 0 6px 0 0; vertical-align: -2px; }
-  /* dot on anything new or edited since the visitor last marked the changes as seen */
-  .pill.fresh::after {
-    content: ''; position: absolute; top: -5px; right: -4px; width: 10px; height: 10px; border-radius: 50%;
-    background: var(--today); border: 2px solid var(--surface);
-  }
-  .tag-new { margin-left: auto; flex: 0 0 auto; background: var(--today); color: var(--on-accent); border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
   .pill.t-quiz     { background: var(--quiz-bg); border-color: var(--quiz-line); color: var(--quiz-ink); }
   .pill.t-deadline { background: var(--dl-bg);   border-color: var(--dl-line);   color: var(--dl-ink); }
   .pill.t-noclass  { background: var(--no-bg);   border-color: var(--no-line);   color: var(--no-ink); }
@@ -251,6 +213,7 @@
   .pill.t-exam         { background: var(--exam-bg); border-color: var(--exam-line); color: var(--exam-ink); }
   .pill.t-presentation { background: var(--pr-bg);   border-color: var(--pr-line);   color: var(--pr-ink); }
   .pill.t-activity     { background: var(--ac-bg);   border-color: var(--ac-line);   color: var(--ac-ink); }
+  .pill.t-moved { background: var(--moved); border-color: var(--moved); color: #fff; }
 
   @media (max-width: 600px) {
     .wrap { padding-top: 16px; }
@@ -271,14 +234,9 @@
     .cell { min-height: 84px; padding: 5px 2px 6px; }
     .num { font-size: 14px; min-width: 24px; height: 24px; margin-left: 2px; }
     .pill { font-size: 10px; padding: 3px 3px; border-radius: 7px; border-width: 1.5px; margin-top: 3px; overflow-wrap: break-word; }
-    .pill.fresh::after { top: -4px; right: -3px; width: 9px; height: 9px; }
     .pill .info { width: 11px; height: 11px; margin-left: 3px; font-size: 8px; border-width: 1.2px; }
-    .ch-diffs .k { flex-basis: 100%; }
-    .ch-toggle .late { display: none; }
     .cal { border-radius: 18px; }
     .month-title { font-size: 18px; }
-    .up-when { flex-basis: 64px; }
-    .up-pills .pill { font-size: 12px; padding: 4px 8px; border-radius: 9px; }
   }
 
   /* ---- list view ---- */
@@ -305,6 +263,7 @@
   .badge.t-exam         { background: var(--exam-bg); border-color: var(--exam-line); color: var(--exam-ink); }
   .badge.t-presentation { background: var(--pr-bg);   border-color: var(--pr-line);   color: var(--pr-ink); }
   .badge.t-activity     { background: var(--ac-bg);   border-color: var(--ac-line);   color: var(--ac-ink); }
+  .badge.t-moved { background: var(--moved); border-color: var(--moved); color: #fff; }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
 
   /* ---- footer ---- */
@@ -345,7 +304,8 @@
 
   <div id="banner" class="banner" hidden></div>
 
-  <section id="changes" class="changes" aria-labelledby="chTitle" hidden></section>
+  <section id="today" class="card" aria-label="Today" hidden></section>
+  <section id="notices" class="card" aria-label="Announcements" hidden></section>
 
   <div class="monthbar">
     <h2 id="monthLabel" aria-live="polite"></h2>
@@ -365,8 +325,6 @@
     <div id="listBody"></div>
   </div>
 
-  <section id="upcoming" class="upcoming" aria-label="Coming up in the next 7 days" hidden></section>
-
   <footer class="foot">
     <span id="status">Loading…</span>
     <button type="button" class="text-btn" id="refresh">Refresh</button>
@@ -382,7 +340,8 @@
     <p class="desc" id="dDesc"></p>
     <div class="actions">
       <a class="btn primary" id="dLink" target="_blank" rel="noopener noreferrer" hidden>Open link</a>
-      <a class="btn" id="dGcal" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>      <button type="button" class="btn" id="dClose">Close</button>
+      <a class="btn" id="dGcal" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+      <button type="button" class="btn" id="dClose">Close</button>
     </div>
   </div>
 </dialog>
@@ -415,11 +374,8 @@ date,end_date,time,course,type,title,description,link
     csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vST8fKsJJ5dbj0xhutOtjI-H8gP_6BOjZ52lWI4b4SL1OKvAFNvMIYz5R1a_JxKJSMGKoWK4NDSTuKt/pub?gid=1439807791&single=true&output=csv',
     refreshMinutes: 5,
     timeZone: 'Asia/Kolkata',   // times in the sheet's "time" column are in this zone when added to a calendar
-    // Publish the "Changelog" tab (created by changelog.gs) as CSV and paste its link here.
-    // Leave it empty to hide the change log.
-    changelogUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vST8fKsJJ5dbj0xhutOtjI-H8gP_6BOjZ52lWI4b4SL1OKvAFNvMIYz5R1a_JxKJSMGKoWK4NDSTuKt/pub?gid=1238233198&single=true&output=csv',
-    showDots: false,      // true = put a dot on items edited within the last `recentDays` days
-    recentDays: 3,        // how many days count as "recent" (dots and the change-log summary)
+    // Published CSV link of the "Timetable" tab. While this is empty, Today shows only what has been posted.
+    timetableUrl: '',
   };
   /* ============================================================================= */
 
@@ -431,14 +387,17 @@ date,end_date,time,course,type,title,description,link
     extra:        { label: 'Extra class',        icon: '+', order: 4 },
     activity:     { label: 'Activity',           icon: '✦', order: 5 },
     noclass:      { label: 'No class / holiday', icon: '✕', order: 6 },
+    moved:        { label: 'Moved',              icon: '→', order: 6 },
+    announcement: { label: 'Announcement',       icon: '•', order: 8 },   // shown in its own card, never in the calendar
+    pinned:       { label: 'Announcement',       icon: '•', order: 8 },
     event:        { label: 'Event',              icon: '★', order: 7 },
   };
   // Legend order: the assessment types first, then the rest
-  const LEGEND_ORDER = ['quiz', 'exam', 'deadline', 'presentation', 'activity', 'noclass', 'extra', 'event'];
+  const LEGEND_ORDER = ['quiz', 'exam', 'deadline', 'presentation', 'activity', 'noclass', 'moved', 'extra', 'event'];
   const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
   const DOW_LONG = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const DOW_SHORT = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  const CACHE_KEY = 'batchcal:csv:' + (CONFIG.csvUrl || 'demo');
+  const NOTICES_SHOWN = 3;       // unpinned announcements shown before "Show all"
 
   const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
@@ -450,7 +409,11 @@ date,end_date,time,course,type,title,description,link
   const dayDiff = (a, b) => Math.round((dateOf(a) - dateOf(b)) / 864e5);
 
   const state = {
-    events: [],            // parsed events
+    events: [],            // parsed calendar items
+    notices: [],           // announcements, pinned first, then newest first
+    noticesOpen: false,    // "Show all" toggle in the announcements
+    slots: null,           // weekly timetable rows, or null when it is not set up or could not be loaded
+    slotsNote: '',         // warning shown when the timetable is missing or an old copy
     byDate: new Map(),     // 'YYYY-MM-DD' -> events[]
     skipped: 0,
     source: 'demo',        // demo | live | cached
@@ -460,9 +423,6 @@ date,end_date,time,course,type,title,description,link
     types: new Set(Object.keys(TYPES)),
     course: '',
     showPast: false,
-    log: null,             // parsed change-log entries (newest first), or null when unavailable
-    fresh: new Set(),      // ids of events edited within the last CONFIG.recentDays days
-    logOpen: false,        // "Show all" toggle in the change log
     y: new Date().getFullYear(),
     m: new Date().getMonth(),   // 0–11
   };
@@ -516,6 +476,9 @@ date,end_date,time,course,type,title,description,link
   function normType(raw) {
     const k = (raw || '').trim().toLowerCase().replace(/[_\/\-]+/g, ' ').replace(/\s+/g, ' ');
     if (TYPES[k]) return k;
+    if (/\bpin/.test(k)) return 'pinned';
+    if (/announce|notice/.test(k)) return 'announcement';
+    if (/\bmoved\b|(room|venue|time) change/.test(k)) return 'moved';
     if (/no class|noclass|holiday|cancel|off day|break/.test(k)) return 'noclass';
     if (/extra|make ?up|compensat|resched|tutorial/.test(k)) return 'extra';
     if (/exam|mid ?sem|end ?sem|finals?\b/.test(k)) return 'exam';             // before quiz, so "midsem exam" is an exam
@@ -525,6 +488,8 @@ date,end_date,time,course,type,title,description,link
     if (/deadline|assign|submi|due|report|\bha\b|hw|homework/.test(k)) return 'deadline';
     return 'event';
   }
+
+  const squash = s => s.toLowerCase().replace(/\s+/g, '');
 
   function toEvents(rows) {
     const out = { events: [], skipped: 0, error: '' };
@@ -537,7 +502,6 @@ date,end_date,time,course,type,title,description,link
     const iLink = col('link', 'url');
     if (iDate < 0) { out.error = 'The sheet needs a column called "date".'; return out; }
 
-    const norm = s => s.toLowerCase().replace(/\s+/g, '');
     for (let r = 1; r < rows.length; r++) {
       const cells = rows[r];
       if (cells.every(c => !c.trim())) continue;
@@ -551,7 +515,7 @@ date,end_date,time,course,type,title,description,link
       const type = normType(get(iType));
       const course = get(iCourse);
       let title = get(iTitle) || TYPES[type].label;
-      const label = course && !norm(title).includes(norm(course)) ? `${course} ${title}` : title;
+      const label = course && !squash(title).includes(squash(course)) ? `${course} ${title}` : title;
 
       const days = [];
       for (let k = start; k <= end; k = addDays(k, 1)) days.push(k);
@@ -575,46 +539,100 @@ date,end_date,time,course,type,title,description,link
     return map;
   }
 
+  // Pinned first, then newest first; on the same date the row lower in the sheet is the newer one.
+  const sortNotices = list => [...list].sort((a, b) =>
+    (b.type === 'pinned') - (a.type === 'pinned') || b.start.localeCompare(a.start) || b.id - a.id);
+
+  // The "Timetable" tab: day, time, course, title, room, group. Returns null when it is not a timetable.
+  function toSlots(rows) {
+    const head = (rows[0] || []).map(h => h.trim().toLowerCase());
+    if (!head.includes('day') || !head.includes('course')) return null;
+    return rows.slice(1).map(cells => Object.fromEntries(
+      ['day', 'time', 'course', 'title', 'room', 'group'].map(n => [n, (cells[head.indexOf(n)] || '').trim()])
+    )).filter(s => s.day && s.course);
+  }
+
+  const startOf = time => { const t = parseTimeRange(time); return t ? t.start : -1; };
+
+  // A moved row's time is the new time; the old one goes on its own "Was 3-4 PM" line in the description.
+  const WAS_LINE = /^Was (.+)$/m;
+
+  // One day's classes with that day's changes applied, then everything else posted for the day, in time order.
+  // A change is only applied to a class when it is certain which class it means. If it names a time that
+  // no class has, or names none and the course meets twice, the classes stay as they are and it gets its own row.
+  function dayPlan(slots, events, k) {
+    const day = DOW_SHORT[dateOf(k).getDay()].toLowerCase();
+    const classes = slots.filter(s => s.day.toLowerCase().startsWith(day));
+    const holiday = events.find(e => e.type === 'noclass' && !e.course && !e.time);
+    const changes = new Map();
+    for (const e of events) {
+      if (!e.course || (e.type !== 'noclass' && e.type !== 'moved')) continue;
+      const same = classes.filter(s => squash(s.course) === squash(e.course));
+      const meant = startOf(e.type === 'moved' ? (WAS_LINE.exec(e.description) || [])[1] : e.time);
+      const hit = meant >= 0 ? same.filter(s => startOf(s.time) === meant) : same.length === 1 ? same : [];
+      if (hit.length === 1) changes.set(hit[0], e);
+    }
+    const applied = new Set(changes.values());
+    return [
+      ...events.filter(e => !applied.has(e)).map(event => ({ event, time: event.time })),
+      ...classes.map(slot => ({ slot, change: changes.get(slot) || holiday, time: slot.time })),
+    ].sort((a, b) => startOf(a.time) - startOf(b.time));
+  }
+
   /* ------------------------------ loading ------------------------------ */
   const looksLikeHtml = t => /^\s*<(!doctype|html)/i.test(t);
 
   // An offline copy only: if the sheet can't be reached, show the last copy this browser loaded.
-  function remember(text, k = CACHE_KEY) {
+  function remember(text, k) {
     try { localStorage.setItem(k, JSON.stringify({ text, at: Date.now() })); } catch (_) {}
   }
-  function recall(k = CACHE_KEY) {
+  function recall(k) {
     try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (_) { return null; }
   }
 
-  async function load() {
-    let text = '', source = 'demo', cachedAt = null;
-    if (!CONFIG.csvUrl) {
-      text = $('sample-csv').textContent.trim();
-    } else {
-      try {
-        const res = await fetch(CONFIG.csvUrl, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        text = await res.text();
-        if (looksLikeHtml(text)) throw new Error('Sheet is not published as CSV');
-        source = 'live';
-        remember(text);
-      } catch (err) {
-        const c = recall();
-        if (c && c.text) { text = c.text; source = 'cached'; cachedAt = c.at; }
-        else { state.source = 'error'; render(); return; }
-      }
+  // { text, cachedAt }: cachedAt is set when this is the saved copy. Null when there is nothing to show.
+  async function fetchCsv(url) {
+    const k = 'batchcal:csv:' + url;
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      if (looksLikeHtml(text)) throw new Error('Sheet is not published as CSV');
+      remember(text, k);
+      return { text, cachedAt: null };
+    } catch (_) {
+      const c = recall(k);
+      return c && c.text ? { text: c.text, cachedAt: c.at } : null;
     }
-    const parsed = toEvents(parseCSV(text));
+  }
+
+  async function loadSlots() {
+    if (!CONFIG.timetableUrl) return { slots: null, slotsNote: 'The weekly timetable is not here yet, so only posted changes are shown.' };
+    const got = await fetchCsv(CONFIG.timetableUrl);
+    const slots = got && toSlots(parseCSV(got.text));
+    if (!slots) return { slots: null, slotsNote: "Couldn't load the timetable, so today's regular classes are missing here." };
+    return { slots, slotsNote: got.cachedAt ? `Timetable copy saved on ${new Date(got.cachedAt).toLocaleString()}.` : '' };
+  }
+
+  async function load() {
+    const [got, timetable] = await Promise.all([
+      CONFIG.csvUrl ? fetchCsv(CONFIG.csvUrl) : { text: $('sample-csv').textContent.trim(), cachedAt: null },
+      loadSlots(),
+    ]);
+    if (!got) { state.source = 'error'; state.errorMsg = ''; render(); return; }
+    const parsed = toEvents(parseCSV(got.text));
     if (parsed.error) { state.source = 'error'; state.errorMsg = parsed.error; render(); return; }
-    state.events = parsed.events;
-    state.byDate = index(parsed.events);
+    const isNotice = e => e.type === 'announcement' || e.type === 'pinned';
+    state.events = parsed.events.filter(e => !isNotice(e));
+    state.notices = sortNotices(parsed.events.filter(isNotice));
+    state.byDate = index(state.events);
     state.skipped = parsed.skipped;
-    state.source = source;
+    state.source = !CONFIG.csvUrl ? 'demo' : got.cachedAt ? 'cached' : 'live';
     state.syncedAt = new Date();
-    state.cachedAt = cachedAt;
+    state.cachedAt = got.cachedAt;
     state.errorMsg = '';
+    Object.assign(state, timetable);
     render();
-    if (CONFIG.changelogUrl) { await loadLog(); render(); }   // the log arrives after the calendar so it never delays it
   }
 
   /* ------------------------------ helpers ------------------------------ */
@@ -628,13 +646,6 @@ date,end_date,time,course,type,title,description,link
   function fmtShort(k) {
     const d = dateOf(k);
     return `${DOW_SHORT[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
-  }
-  function relative(k) {
-    const n = dayDiff(k, todayKey());
-    if (n === 0) return 'Today';
-    if (n === 1) return 'Tomorrow';
-    if (n > 1 && n < 7) return DOW_SHORT[dateOf(k).getDay()];
-    return fmtShort(k);
   }
   function inDays(k) {
     const n = dayDiff(k, todayKey());
@@ -656,212 +667,14 @@ date,end_date,time,course,type,title,description,link
   const hasMore = e => !!(e.description || safeUrl(e.link));
   const infoMark = () => { const i = el('span', 'info', 'i'); i.setAttribute('aria-hidden', 'true'); return i; };
   function pill(e) {
-    const fresh = state.fresh.has(e.id);
     const more = hasMore(e);
-    const b = el('button', 'pill t-' + e.type + (fresh ? ' fresh' : ''), e.label);
+    const b = el('button', 'pill t-' + e.type, e.label);
     if (more) b.appendChild(infoMark());
     b.type = 'button';
-    const notes = [more && 'tap for details', fresh && 'edited recently'].filter(Boolean);
-    b.title = notes.length ? `${e.label} (${notes.join(', ')})` : e.label;
-    if (notes.length) b.setAttribute('aria-label', `${e.label}, ${notes.join(', ')}`);
+    b.title = more ? `${e.label} (tap for details)` : e.label;
+    if (more) b.setAttribute('aria-label', `${e.label}, tap for details`);
     b.addEventListener('click', () => openDialog(e));
     return b;
-  }
-
-  /* ------------------------------ change log ------------------------------
-     The sheet's Apps Script (changelog.gs) appends a row to a "Changelog" tab for every
-     edit: when it happened, which row and cell, and the old and new value. That tab is
-     published as CSV and read here, so the history lives in the sheet and is identical
-     on every device. Nothing about it is stored per visitor (only an offline copy). */
-  const LOG_CACHE_KEY = 'batchcal:log:' + (CONFIG.changelogUrl || 'none');
-  const logCollapsed = () => (matchMedia('(max-width: 600px)').matches ? 3 : 8);   // entries shown before "Show all"
-  const PANEL_KEY = 'batchcal:logPanel';
-  const readPref = k => { try { return localStorage.getItem(k); } catch (_) { return null; } };
-  const savePref = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
-  state.logPanel = readPref(PANEL_KEY) === '1';        // the drop-down starts closed so the calendar stays on top
-  const ACTION_LABEL = { changed: 'Changed', added: 'Added', removed: 'Removed' };
-
-  function parseLog(text) {
-    const rows = parseCSV(text);
-    if (!rows.length) return [];
-    const head = rows[0].map(h => h.trim().toLowerCase());
-    const idx = {};
-    ['time', 'action', 'row', 'cell', 'field', 'course', 'item', 'date', 'old', 'new'].forEach(n => { idx[n] = head.indexOf(n); });
-    if (idx.time < 0 || idx.action < 0) return null;               // not a change log (wrong tab linked): hide the card
-    const out = [];
-    for (let r = 1; r < rows.length; r++) {
-      const c = rows[r];
-      if (c.every(x => !x.trim())) continue;
-      const g = n => (idx[n] < 0 ? '' : (c[idx[n]] || '').trim());
-      const at = new Date(g('time'));
-      const action = g('action').toLowerCase();
-      if (isNaN(at) || !(action in ACTION_LABEL || action === 'started')) continue;
-      out.push({ n: r, at, action, row: g('row'), cell: g('cell'), field: g('field'),
-        course: g('course'), item: g('item'), date: g('date'), old: g('old'), now: g('new') });
-    }
-    return out.sort((a, b) => b.at - a.at || a.n - b.n);           // newest first; same instant keeps sheet order
-  }
-
-  // One card per edit. Several cells changed on the same row in the same instant share a card, and a
-  // paste or delete of many rows at once is a single "Added 10 items" / "Removed 10 items" card.
-  function groupLog(entries) {
-    const cards = [];
-    for (const e of entries) {
-      const last = cards[cards.length - 1];
-      const sameMoment = last && last.action === e.action && last.at.getTime() === e.at.getTime();
-      if (sameMoment && (e.action !== 'changed' || (last.item === e.item && last.date === e.date && last.row === e.row))) last.lines.push(e);
-      else cards.push({ action: e.action, at: e.at, item: e.item, course: e.course, date: e.date, row: e.row, lines: [e] });
-    }
-    return cards;
-  }
-
-  async function loadLog() {
-    if (!CONFIG.changelogUrl) return;
-    let text = null;
-    state.logOffline = false;
-    try {
-      const res = await fetch(CONFIG.changelogUrl, { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      text = await res.text();
-      if (looksLikeHtml(text)) throw new Error('Changelog tab is not published as CSV');
-      remember(text, LOG_CACHE_KEY);
-    } catch (_) {
-      const c = recall(LOG_CACHE_KEY);
-      text = c && c.text ? c.text : null;
-      state.logOffline = text != null;
-    }
-    try { state.log = text == null ? null : parseLog(text); } catch (_) { state.log = null; }
-  }
-
-  // Calendar items edited within the last CONFIG.recentDays days get a dot. Same for everyone.
-  function markRecent() {
-    state.fresh = new Set();
-    if (!CONFIG.showDots || !state.log) return;
-    const cutoff = Date.now() - CONFIG.recentDays * 864e5;
-    const keys = new Set();
-    for (const e of state.log) if ((e.action === 'added' || e.action === 'changed') && e.at.getTime() >= cutoff) keys.add(e.date + '\u0001' + e.item);
-    for (const ev of state.events) if (keys.has(ev.start + '\u0001' + ev.title)) state.fresh.add(ev.id);
-  }
-
-  const clip = (s, n = 120) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
-  const showVal = v => (v === '' ? '(none)' : clip(/^\d{4}-\d{2}-\d{2}$/.test(v) ? fmtShort(v) : v));
-  const squash = s => s.toLowerCase().replace(/\s+/g, '');
-  const fmtClock = at => at.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  const fmtStamp = at => at.toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-  function dayTitle(k) {
-    const n = dayDiff(k, todayKey());
-    const year = dateOf(k).getFullYear() !== new Date().getFullYear() ? ` ${dateOf(k).getFullYear()}` : '';
-    return (n === 0 ? 'Today · ' : n === -1 ? 'Yesterday · ' : '') + fmtShort(k) + year;
-  }
-
-  // One entry: when, what kind of edit, which item, which row, then exactly which cell(s) went from what to what.
-  function logCard(c) {
-    const item = el('div', 'ch-item');
-    const many = c.action !== 'changed' && c.lines.length > 1;       // a paste/delete of several rows at once
-    const ev = many || c.action === 'removed' ? null : state.events.find(e => e.start === c.date && e.title === c.item);
-    const label = many ? `${c.lines.length} items`
-      : c.course && !squash(c.item).includes(squash(c.course)) ? `${c.course} ${c.item}` : c.item;
-    const head = el(ev ? 'button' : 'div', 'ch-title' + (ev ? '' : ' static') + (c.action === 'removed' ? ' gone' : ''));
-    if (ev) { head.type = 'button'; head.addEventListener('click', () => openDialog(ev)); }
-    head.appendChild(el('span', 'ch-time', fmtClock(c.at)));
-    head.appendChild(el('span', 'ch-act ' + c.action, ACTION_LABEL[c.action] || c.action));
-    head.appendChild(el('span', 'lbl', label || '(untitled)'));
-    item.appendChild(head);                                          // row/cell numbers are for the sheet owner, not shown here
-
-    if (c.action === 'changed') {
-      const ul = el('ul', 'ch-diffs');
-      for (const e of c.lines) {
-        const li = el('li');
-        li.appendChild(el('span', 'k', e.field || 'field'));
-        li.appendChild(el('s', '', showVal(e.old)));
-        li.appendChild(el('span', 'arrow', '→'));
-        li.appendChild(el('b', '', showVal(e.now)));
-        ul.appendChild(li);
-      }
-      item.appendChild(ul);
-    } else {
-      for (const e of c.lines) {
-        const body = clip(c.action === 'added' ? e.now : e.old ? `Was: ${e.old}` : '', 300);
-        const text = [many && `${e.item}:`, body].filter(Boolean).join(' ');
-        if (text) item.appendChild(el('p', 'ch-note', text));
-      }
-    }
-    return item;
-  }
-
-  function renderChanges() {
-    const box = $('changes');
-    box.replaceChildren();
-    const log = state.log;
-    box.hidden = !CONFIG.changelogUrl || log == null || state.source === 'error';
-    if (box.hidden) return;
-
-    const started = [...log].reverse().find(e => e.action === 'started');
-    const cards = groupLog(log.filter(e => e.action !== 'started'));
-    const recent = cards.filter(c => c.at.getTime() >= Date.now() - CONFIG.recentDays * 864e5).length;
-
-    const collapsed = logCollapsed();
-    const toggle = () => {
-      const b = el('button', 'text-btn ch-more', state.logOpen ? 'Show fewer' : `Show all ${cards.length}`);
-      b.type = 'button';
-      b.addEventListener('click', () => {
-        state.logOpen = !state.logOpen;
-        renderChanges();
-        box.scrollIntoView({ block: 'nearest' });                    // collapsing a long list must not strand the reader
-        const again = box.querySelector('.ch-more');
-        if (again) again.focus({ preventScroll: true });             // keep keyboard focus on the toggle
-      });
-      return b;
-    };
-
-    // The whole header is a drop-down button. Open/closed is a display preference kept on this device.
-    const open = state.logPanel;
-    const latest = cards[0];
-    const [sumMain, sumTail] = !latest ? ['No edits yet', '']
-      : recent ? [`${recent} recent edit${recent === 1 ? '' : 's'}`, ` · latest ${fmtStamp(latest.at)}`]
-      : ['No recent edits', ` · last ${fmtStamp(latest.at)}`];
-
-    const head = el('h2', 'ch-head');
-    head.id = 'chTitle';
-    const btn = el('button', 'ch-toggle');
-    btn.type = 'button';
-    btn.setAttribute('aria-expanded', String(open));
-    btn.setAttribute('aria-controls', 'chBody');
-    btn.appendChild(el('span', 'ttl', 'Change log'));
-    if (recent) btn.appendChild(el('span', 'ch-count', String(recent)));
-    const sum = el('span', 'summary', sumMain);
-    if (sumTail) sum.appendChild(el('span', 'late', sumTail));      // dropped on narrow phones so it never cuts off mid-word
-    btn.appendChild(sum);
-    btn.appendChild(el('span', 'ch-chev'));
-    btn.addEventListener('click', () => {
-      state.logPanel = !state.logPanel;
-      savePref(PANEL_KEY, state.logPanel ? '1' : '0');
-      renderChanges();
-      const again = box.querySelector('.ch-toggle');
-      if (again) again.focus({ preventScroll: true });
-    });
-    head.appendChild(btn);
-    box.appendChild(head);
-
-    const body = el('div', 'ch-body');
-    body.id = 'chBody';
-    body.hidden = !open;
-    box.appendChild(body);
-    if (!open) return;
-
-    const since = (started ? ` · logging since ${fmtStamp(started.at)}` : '') + (state.logOffline ? ' · offline copy' : '');
-    body.appendChild(el('p', 'ch-sub', cards.length ? `Every update to the calendar, newest first${since}` : `No edits yet${since}`));
-
-    const limit = state.logOpen ? Infinity : collapsed;
-    let day = '', group = null, shown = 0;
-    for (const c of cards) {
-      if (shown >= limit) break;
-      const k = keyOf(c.at);
-      if (k !== day) { group = el('div', 'ch-group'); group.appendChild(el('h3', '', dayTitle(k))); body.appendChild(group); day = k; }
-      group.appendChild(logCard(c));
-      shown++;
-    }
-    if (cards.length > collapsed) body.appendChild(toggle());
   }
 
   /* ------------------------------ rendering ------------------------------ */
@@ -874,7 +687,7 @@ date,end_date,time,course,type,title,description,link
       b.setAttribute('aria-pressed', String(state.types.has(t)));
       b.addEventListener('click', () => {
         if (state.types.has(t)) state.types.delete(t); else state.types.add(t);
-        if (state.types.size === 0) LEGEND_ORDER.forEach(x => state.types.add(x));
+        if (!LEGEND_ORDER.some(x => state.types.has(x))) LEGEND_ORDER.forEach(x => state.types.add(x));
         render();
       });
       legend.appendChild(b);
@@ -946,6 +759,87 @@ date,end_date,time,course,type,title,description,link
     $('monthView').replaceChildren(frag);
   }
 
+  function eventRow(e) {
+    const row = el('button', 'row');
+    row.type = 'button';
+    row.appendChild(el('span', 'badge t-' + e.type, `${TYPES[e.type].icon} ${TYPES[e.type].label}`));
+    const main = el('span', 'row-main');
+    const strong = el('strong', '', e.label);
+    if (hasMore(e)) strong.appendChild(infoMark());
+    main.appendChild(strong);
+    const sub = [e.time, e.course].filter(Boolean).join(' · ');
+    if (sub) main.appendChild(el('small', '', sub));
+    row.appendChild(main);
+    row.addEventListener('click', () => openDialog(e));
+    return row;
+  }
+
+  // One class from the timetable. Tapping a cancelled or moved class opens the change.
+  function classRow(slot, change) {
+    const status = !change ? 'on' : change.type === 'moved' ? 'moved' : 'cancelled';
+    const row = el(change ? 'button' : 'div', 'row ' + status);
+    if (change) { row.type = 'button'; row.addEventListener('click', () => openDialog(change)); }
+    const badge = { on: ['on', slot.time || 'Class'], moved: ['t-moved', '→ Moved'], cancelled: ['cancelled', '✕ Cancelled'] }[status];
+    row.appendChild(el('span', 'badge ' + badge[0], badge[1]));
+    const main = el('span', 'row-main');
+    main.appendChild(el('strong', '', [slot.course, slot.title].filter(Boolean).join(' · ')));
+    const place = [slot.room, slot.group].filter(Boolean).join(' · ');
+    const usual = [change && slot.time, place].filter(Boolean).join(' · ');
+    if (status === 'moved') {
+      main.appendChild(el('small', '', 'Now ' + ([change.time, change.description.replace(WAS_LINE, '').trim()].filter(Boolean).join(' · ') || 'changed, tap for details')));
+      if (usual) main.appendChild(el('small', 'was', usual));
+    } else if (usual) main.appendChild(el('small', '', usual));
+    row.appendChild(main);
+    return row;
+  }
+
+  function renderToday() {
+    const box = $('today');
+    const k = todayKey();
+    const h = el('h2', '', 'Today ');
+    h.appendChild(el('span', '', fmtShort(k)));
+    const rows = dayPlan(state.slots || [], state.byDate.get(k) || [], k)
+      .map(p => (p.slot ? classRow(p.slot, p.change) : eventRow(p.event)));
+    box.replaceChildren(h, ...rows);
+    if (!rows.length) box.appendChild(el('p', 'none', state.slots ? 'No classes today.' : 'Nothing posted for today.'));
+    if (state.slotsNote) box.appendChild(el('p', 'none', state.slotsNote));
+    box.hidden = false;
+  }
+
+  function renderNotices() {
+    const box = $('notices');
+    const pinned = state.notices.filter(n => n.type === 'pinned').length;
+    const limit = pinned + NOTICES_SHOWN;
+    const shown = state.noticesOpen ? state.notices : state.notices.slice(0, limit);
+    box.replaceChildren(el('h2', '', 'Announcements'));
+    for (const n of shown) {
+      const item = el('article', 'notice');
+      item.appendChild(el('h3', '', n.label));
+      item.appendChild(el('small', '', (n.type === 'pinned' ? 'Pinned · ' : '') + fmtShort(n.start)));
+      if (n.description) item.appendChild(el('p', '', n.description));
+      const url = safeUrl(n.link);
+      if (url) {
+        const a = el('a', '', 'Open link');
+        a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.setAttribute('aria-label', `Open link: ${n.label}`);
+        item.appendChild(a);
+      }
+      box.appendChild(item);
+    }
+    if (state.notices.length > limit) {
+      const b = el('button', 'text-btn', state.noticesOpen ? 'Show fewer' : `Show all ${state.notices.length}`);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        state.noticesOpen = !state.noticesOpen;
+        renderNotices();
+        box.querySelector('.text-btn').focus({ preventScroll: true });   // the button was redrawn: keep keyboard focus
+        box.scrollIntoView({ block: 'nearest' });
+      });
+      box.appendChild(b);
+    }
+    box.hidden = !state.notices.length;
+  }
+
   function renderList() {
     const t = todayKey();
     const body = $('listBody');
@@ -962,46 +856,11 @@ date,end_date,time,course,type,title,description,link
       h.appendChild(el('span', '', ` · ${inDays(k)}`));
       group.appendChild(h);
       for (const e of evs) {
-        const row = el('button', 'row');
-        row.type = 'button';
-        row.appendChild(el('span', 'badge t-' + e.type, `${TYPES[e.type].icon} ${TYPES[e.type].label}`));
-        const main = el('span', 'row-main');
-        const strong = el('strong', '', e.label);
-        if (hasMore(e)) strong.appendChild(infoMark());
-        main.appendChild(strong);
-        const sub = [e.time, e.course].filter(Boolean).join(' · ');
-        if (sub) main.appendChild(el('small', '', sub));
-        row.appendChild(main);
-        if (state.fresh.has(e.id)) row.appendChild(el('span', 'tag-new', 'Edited recently'));
-        row.addEventListener('click', () => openDialog(e));
-        group.appendChild(row);
+        group.appendChild(eventRow(e));
       }
       body.appendChild(group);
     }
     if (!shown) body.appendChild(el('p', 'empty', state.showPast ? 'Nothing matches these filters.' : 'Nothing coming up with these filters.'));
-  }
-
-  function renderUpcoming() {
-    const box = $('upcoming');
-    const t = todayKey();
-    box.replaceChildren();
-    box.appendChild(el('h2', '', 'Coming up · next 7 days'));
-    const list = el('div', 'up-list');
-    let n = 0;
-    for (let i = 0; i < 7; i++) {
-      const k = addDays(t, i);
-      const evs = eventsOn(k);
-      if (!evs.length) continue;
-      n += evs.length;
-      const row = el('div', 'up-day');
-      row.appendChild(el('span', 'up-when' + (i <= 1 ? ' soon' : ''), relative(k)));
-      const pills = el('div', 'up-pills');
-      for (const e of evs) pills.appendChild(pill(e));
-      row.appendChild(pills);
-      list.appendChild(row);
-    }
-    box.appendChild(n ? list : el('p', 'up-empty', 'Nothing scheduled in the next 7 days.'));
-    box.hidden = state.source === 'error';
   }
 
   function renderChrome() {
@@ -1045,19 +904,17 @@ date,end_date,time,course,type,title,description,link
     renderChrome();
     renderControls();
     if (state.source === 'error') {
-      $('changes').hidden = true;
+      $('today').hidden = true;
+      $('notices').hidden = true;
       $('monthView').replaceChildren();
-      $('upcoming').hidden = true;
       $('listBody').replaceChildren();
       $('monthLabel').textContent = monthRange(state.y, state.m);
       return;
     }
-    markRecent();
-    renderChanges();
-    renderUpcoming();
+    renderToday();
+    renderNotices();
     renderMonth();
     renderList();
-    $('upcoming').hidden = state.view !== 'month';
   }
 
   /* ------------------------------ calendar export ------------------------------
